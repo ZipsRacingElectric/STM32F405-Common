@@ -6,5 +6,5 @@ $(BUILDDIR)/stm32f405.cfg: $(COMMONDIR)/stm32f405.cfg
 	cp $< $@
 
 # Target for programming the board. 'Building' this target executes OpenOCD with the selected configuration.
-flash: build/$(PROJECT).elf $(BUILDDIR)/stm32f405.cfg
-	openocd -f interface/stlink.cfg -f $(BUILDDIR)/stm32f405.cfg -c "program build/$(PROJECT).elf verify reset exit"
+flash: $(BUILDDIR)/$(PROJECT).elf $(BUILDDIR)/stm32f405.cfg
+	openocd -f interface/stlink.cfg -f $(BUILDDIR)/stm32f405.cfg -c "program $(BUILDDIR)/$(PROJECT).elf verify reset exit"

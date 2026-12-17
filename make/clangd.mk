@@ -18,7 +18,7 @@ $(CLANGD_FILE): $(CSRC) $(ALLINC)
 		printf "\t{\n"												>> $(CLANGD_FILE); \
 		printf "\t\t\"directory\": \"%q\",\n" $(PWD_CMD)			>> $(CLANGD_FILE); \
 		printf "\t\t\"command\": \"arm-none-eabi-gcc "				>> $(CLANGD_FILE); \
-		printf "%s" "--std=c99 $(USE_OPT)"							>> $(CLANGD_FILE); \
+		printf "%s" "--std=c99 $(USE_OPT) $(UDEFS) --target=arm-none-eabi -mcpu=$(MCU) -mthumb $(USE_FPU_OPT)"							>> $(CLANGD_FILE); \
 		for i in $(ALLINC); do \
 			printf "%s" " -I$$i"									>> $(CLANGD_FILE); \
 		done; \
