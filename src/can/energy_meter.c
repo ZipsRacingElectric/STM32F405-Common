@@ -82,6 +82,7 @@ int8_t emeterReceiveHandler(void* node, CANRxFrame* frame)
     } 
 }
 
+// NOTE: Sends BMS sense line temperatures to the E-Meter
 msg_t emeterSendTemperatures(emeter_t* emeter, float tempMin, float tempMax, float tempAvg, sysinterval_t timeout)
 {   
     CANTxFrame transmit =
